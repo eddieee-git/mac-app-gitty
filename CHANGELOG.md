@@ -2,6 +2,11 @@
 
 버전마다 자세한 내용은 [docs/releases](docs/releases)와 [GitHub 릴리스](https://github.com/eddieee-git/mac-app-gitty/releases)에 있어요. English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.2.4 (2026-12-06)
+
+- 설정 → 정보의 다른 앱 목록을 Epp · Mdy로 (메뉴바 앱 다섯 개는 Epp로 합쳐짐)
+- 내려받을 버전이 없을 때(404) 업데이트 확인 문구를 쉬운 말로
+
 ## 0.2.3 (2026-11-25)
 
 - 더블클릭으로 주고받기(처음 한 번 묻고, 설정에서 "열기"로 바꿀 수 있음)

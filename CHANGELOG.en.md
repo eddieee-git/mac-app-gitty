@@ -2,6 +2,11 @@
 
 Details for each version are in [docs/releases](docs/releases) and [GitHub Releases](https://github.com/eddieee-git/mac-app-gitty/releases). 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.2.4 (2026-12-06)
+
+- Settings → About lists Epp and Mdy as other apps (the five menu bar apps were merged into Epp)
+- Plain message when there is no version to download (404) during update checks
+
 ## 0.2.3 (2026-11-25)
 
 - Double-click to copy between your folder and Git (asks once; switch to "Open" in Settings)
