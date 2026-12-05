@@ -53,7 +53,7 @@ swift scripts/update-signing.swift import ~/Desktop/gitty-key.txt   # 다른 Mac
 3. `CHANGELOG.md`와 `CHANGELOG.en.md` 맨 위에 그 버전을 더한다.
 4. `./scripts/test.sh` → `./scripts/release.sh`.
 
-## 지금 상태 (2026-11-25)
+## 지금 상태 (2026-12-05)
 
 - GitHub 최신 릴리스는 **v0.2.3** (2026-11-25). 코드도 0.2.3이고 `main`에 릴리스하지 않은 변경은 없다. 다음에 낼 버전은 **0.2.4**.
 - 0.2.3에 들어간 것: 더블클릭으로 주고받기(처음 한 번 묻기, 설정에서 열기로), Git 휴지통, 새 저장소 만들기, 브랜치 고르기, 저장소 용량 표시·경고,
@@ -82,6 +82,20 @@ swift scripts/update-signing.swift import ~/Desktop/gitty-key.txt   # 다른 Mac
 2. 다음 버전(0.2.4)을 낼 때: 위 "릴리스 순서". 실제 업데이트 확인은 옛 릴리스 dmg를 받아 `open -n -g 앱 --args -autoInstallUpdates YES -lastUpdateCheck '<date>2020-01-01T00:00:00Z</date>'`로 켜고 버전이 바뀌는지 본다.
 3. GitHub Actions의 macOS 실행기가 붐비면 시험이 시작도 못 하고 실패한다("not acquired by Runner"). 코드 문제가 아니니 다시 돌린다.
 4. README용 스크린샷 — 개인 내용이 찍힐 수 있어 사용자가 찍는다.
+
+## 다른 Mac에서 이어서 하기
+
+공통 규칙 폴더 `../mac-app`이 필요해요(GitHub 비공개 저장소 `eddieee-git/mac-app`). 받는 방법, 폴더 이름, 서명 키 옮기기는
+[../mac-app/CLAUDE.md](../mac-app/CLAUDE.md)의 "다른 Mac에서 이어서 하기"에 있어요. 짧게:
+
+```bash
+mkdir -p ~/Developer && cd ~/Developer
+gh repo clone eddieee-git/mac-app mac-app
+gh repo clone eddieee-git/mac-app-gitty Gitty
+```
+
+새 버전을 내려면 이 Mac 키체인의 "Gitty Update Signing" 키를 `swift scripts/update-signing.swift export`/`import`로 옮겨야 해요(GitHub에 올리지 않음).
+테스트에는 Command Line Tools, `gh`(로그인), `git-lfs`가 필요해요.
 
 ## 일하는 방식 (사용자와 정한 것)
 
