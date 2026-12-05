@@ -53,8 +53,14 @@ swift scripts/update-signing.swift import ~/Desktop/gitty-key.txt   # 다른 Mac
 3. `CHANGELOG.md`와 `CHANGELOG.en.md` 맨 위에 그 버전을 더한다.
 4. `./scripts/test.sh` → `./scripts/release.sh`.
 
-## 지금 상태 (2026-12-05)
+## 지금 상태 (2026-12-06)
 
+- **작업 Mac**: 2026-12-06부터 **이 Mac 한 대에서만** 작업한다(macOS 26.6.2, Apple 실리콘). 처음 작업한 Mac은 지운다.
+  이 Mac에서 확인한 것: Command Line Tools(Swift 6.3.3), `gh` 로그인(eddieee-git), `git-lfs`, 키체인 "Gitty Update Signing"의 공개 키가
+  `GittyUpdatePublicKey`와 같고 시험 서명→검증 통과, `./scripts/test.sh` 통과, `./scripts/build-app.sh`로 universal 앱·dmg 만들어짐.
+  이 Mac에는 Google Drive가 없고 `/Applications/Gitty.app`도 아직 없다.
+- `test.sh`의 "검색어가 바뀌면 바로 멈춤"(`/`를 훑다 0.1초 뒤 취소, 1초 안에 끝나야 함)은 새 Mac 첫 실행에서 한 번 실패하고 다시 돌리면 통과했다.
+  디스크를 처음 훑을 때 폴더 하나 읽는 데 오래 걸린 것으로 보인다. 또 실패하면 다시 돌린다.
 - GitHub 최신 릴리스는 **v0.2.3** (2026-11-25). 코드도 0.2.3이고 `main`에 릴리스하지 않은 변경은 없다. 다음에 낼 버전은 **0.2.4**.
 - 0.2.3에 들어간 것: 더블클릭으로 주고받기(처음 한 번 묻기, 설정에서 열기로), Git 휴지통, 새 저장소 만들기, 브랜치 고르기, 저장소 용량 표시·경고,
   커밋 메시지 직접 쓰기(설정, 기본 끔), 다시 켜면 탭마다 지난 저장소·폴더 열기, 작업 끝 알림, 작업 줄 세우기, 내 폴더 쪽 되돌리기,
